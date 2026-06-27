@@ -51,6 +51,8 @@ CODE_FILENAMES = {
     "justfile",
 }
 
+IGNORED_DIRECTORIES = {"target"}
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -81,10 +83,17 @@ def count_lines(path: Path) -> int:
         return sum(1 for _ in handle)
 
 
+def is_ignored_path(path: Path) -> bool:
+    return any(part in IGNORED_DIRECTORIES for part in path.parts)
+
+
 def iter_ranked_files(root: Path, min_lines: int) -> Iterable[tuple[Path, int]]:
     files_with_lengths: list[tuple[Path, int]] = []
 
     for path in root.rglob("*"):
+        if is_ignored_path(path):
+            continue
+
         if not path.is_file() or not is_code_file(path):
             continue
 
