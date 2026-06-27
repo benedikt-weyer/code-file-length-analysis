@@ -1,0 +1,17 @@
+[project]
+name = "code-file-length-analysis"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Benedikt Weyer", email = "bw.development@pm.me" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+code-file-length-analysis = "code_file_length_analysis:main"
+
+[build-system]
+requires = ["uv_build>=0.11.19,<0.12.0"]
+build-backend = "uv_build"
